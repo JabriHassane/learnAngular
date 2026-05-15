@@ -1,0 +1,12 @@
+components = composant, une brique de notre projet qui va s'occuper d'un aspec bien specifique de l'app
+            et chqrge de definir le contenu le style et le comportement de cette brique
+            il est composer de 4 fichiers : style app.css, le rondut de composant app.html,
+            les tests dans app.spec.ts, le comportement dans app.ts
+
+    creation d'un composant: dans le terminal $> ng generate component nameComponent
+                                            ou $> ng g c nameComponent
+
+    NB : Angular Feature Based Structure, pour les grand projet angular (structuration du projet)
+
+les Inputs : ce sont des valeurs quèon passe a lentrer de notre composant/component (input signal)
+reagir à des événements: <button (click)="myFunction($event)"></button>

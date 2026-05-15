@@ -1,0 +1,176 @@
+.collection-item-card {
+    position: relative;
+    background: #f0f6ff;
+    border: 1px solid #8ca3c7;
+    border-radius: 12px;
+    padding: 1rem;
+    transition: all 0.3s ease;
+    width: 16rem;
+    height: 25rem;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.collection-item-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(74, 108, 247, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #4a6cf7;
+    background: linear-gradient(135deg, #f0f6ff 0%, #e8f1ff 100%);
+}
+
+/* Badge de rareté */
+.rarity-chip {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: #4a6cf7;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    z-index: 1;
+    backdrop-filter: blur(2px);
+    letter-spacing: 0.3px;
+    text-transform: capitalize;
+}
+
+/* Image */
+.item-image {
+    margin: 0;
+    text-align: center;
+    background: #ffffffaa;
+    border-radius: 12px;
+    padding: 0.5rem;
+    min-height: 10rem;
+    max-height: 10rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.item-image img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.collection-item-card:hover .item-image img {
+    transform: scale(1.05);
+}
+
+/* En-tête */
+.item-header {
+    margin-top: 0.25rem;
+    border-bottom: 1px dashed #8ca3c780;
+    padding-bottom: 0.25rem;
+}
+
+.item-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+    color: #1e2a3a;
+    letter-spacing: -0.2px;
+    line-height: 1.3;
+}
+
+/* Description */
+.item-description {
+    font-size: 0.85rem;
+    color: #2c3e4e;
+    line-height: 1.5;
+    margin: 0.25rem 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    max-height: calc(1.5em * 5 + 0.5rem);
+    min-height: 6.5rem;
+}
+
+/* Footer avec prix */
+.item-footer {
+    margin-top: 0.5rem;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 0.5rem;
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.item-price {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin: 0;
+    background: linear-gradient(135deg, #2c3e66, #1e2a4a);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+/* Version alternative avec prix en dur */
+.item-price::before {
+    content: "💰 ";
+    font-size: 1rem;
+    background: none;
+    -webkit-background-clip: unset;
+    color: #f59e0b;
+    margin-right: 0.25rem;
+}
+
+/* petite amélioration responsive */
+@media (max-width: 768px) {
+    .collection-item-card {
+        width: 15rem;
+        height: 24rem;
+    }
+
+    .item-name {
+        font-size: 1.1rem;
+    }
+
+    .item-price {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .collection-item-card {
+        width: 13rem;
+        height: 22rem;
+        padding: 0.75rem;
+    }
+
+    .item-name {
+        font-size: 1rem;
+    }
+
+    .item-image {
+        min-height: 8rem;
+        max-height: 8rem;
+    }
+
+    .item-price {
+        font-size: 1.1rem;
+    }
+
+    .rarity-chip {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
+    }
+}

@@ -1,0 +1,12 @@
+<div class="search-box" role="search">
+    <img src="img/search.png" alt="" class="search-icon" />
+    <input 
+        type="search"
+        id="live-search"
+        placeholder="Search items..."
+        autocomplete="off"
+        [ngModel]="search()"
+        (ngModelChange)="updateSearch($event)"
+    />
+    <button type="button" class="search-button" (click)="searchClicked()">Search</button>
+</div>
