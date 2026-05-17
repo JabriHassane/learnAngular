@@ -13,7 +13,11 @@
 </header>
 <main>
   <section class="collection-grid">
-    <app-collection-item-card [item]="pokemon"></app-collection-item-card>
-    <app-collection-item-card [item]="miniPokemon"></app-collection-item-card>
+    <app-collection-item-card [item]="selectedItem()"></app-collection-item-card>
   </section>
+  <div class="collection-nav">
+    <button class="btn-next" (click)="incrementIndex()">
+      Next Item <span class="btn-arrow">&#8594;</span>
+    </button>
+  </div>
 </main>

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { CollectionItemCard } from './components/collection-item-card/collection-item-card';
 import { CollectionItem } from './models/collection-item';
 import { SearchBar } from './components/search-bar/search-bar';
@@ -7,7 +7,8 @@ import { SearchBar } from './components/search-bar/search-bar';
   selector: 'app-root',
   imports: [CollectionItemCard, SearchBar],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
 
@@ -16,6 +17,14 @@ export class App {
 
   pokemon! : CollectionItem;
   miniPokemon! : CollectionItem;
+
+  itemList: CollectionItem[] = [];
+  selectedItemIndex = signal(0);
+  selectedItem = computed(() => this.itemList[this.selectedItemIndex()]);
+
+  logEffect = effect(() =>{
+    console.log(this.selectedItemIndex(), this.selectedItem());
+  });
 
   constructor() {
     this.pokemon = new CollectionItem();
@@ -31,10 +40,17 @@ export class App {
     this.miniPokemon.rarity = 'Common';
     this.miniPokemon.price = 100;
     this.miniPokemon.image = 'img/image0.png';
+
+    this.itemList = [this.pokemon, this.miniPokemon];
   }
 
   increamentCount() {
     this.clickCount++;
+  }
+
+  incrementIndex(){
+    const currentValue = this.selectedItemIndex();
+    this.selectedItemIndex.update((currentValue) => (currentValue + 1) % this.itemList.length);
   }
 
 }
