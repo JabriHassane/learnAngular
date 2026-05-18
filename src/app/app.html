@@ -1,23 +1,27 @@
 <header id="collection-header">
     <h1>My Collection</h1>
     <div>
-      <app-search-bar
-       (searchButtonClicked)="increamentCount()"
-       [search] = "searchText"
-       (searchChange)="searchText = $event"
-       ></app-search-bar>
-      Clicked count: {{ clickCount }}<br>
-      Search text : {{searchText}}
+        <app-search-bar 
+            [(search)]="search"
+        >
+        </app-search-bar>
     </div>
-    
 </header>
-<main>
-  <section class="collection-grid">
-    <app-collection-item-card [item]="selectedItem()"></app-collection-item-card>
-  </section>
-  <div class="collection-nav">
-    <button class="btn-next" (click)="incrementIndex()">
-      Next Item <span class="btn-arrow">&#8594;</span>
+<section class="collection-grid">
+    @for (item of displayedItems(); track item.name) {
+        <app-collection-item-card [item]="item"></app-collection-item-card>
+    } @empty {
+      <div>Aucun objet ne correspond à la recherche.</div>
+    }
+</section>
+@if(displayedItems().length > 0) {
+    <div class="centered">{{displayedItems().length}} objet(s) affiché(s).</div>
+} @else {
+    <div class="centered">Aucun résultat.</div>
+}
+
+<div class="centered">
+    <button class="btn-add" (click)="addGenericItem()">
+        <span class="btn-icon">+</span> Ajouter un objet
     </button>
-  </div>
-</main>
+</div>

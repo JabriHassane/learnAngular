@@ -9,6 +9,25 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
+#collection-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 1rem;
+}
+
+.collection-grid {
+    display: flex;
+    width: 100%;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.centered {
+    margin-top: 1rem;
+    text-align: center;
+}
 
 #collection-header {
   display: flex;
@@ -46,7 +65,8 @@ main {
   padding: 0 2rem 2.5rem;
 }
 
-.btn-next {
+.btn-next,
+.btn-add {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -55,6 +75,7 @@ main {
   border: none;
   border-radius: 12px;
   padding: 0.75rem 1.75rem;
+  margin: 0.5rem 0.5rem;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -63,13 +84,15 @@ main {
   letter-spacing: 0.2px;
 }
 
-.btn-next:hover {
+.btn-next:hover,
+.btn-add:hover {
   background: #3a5ae0;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(74, 108, 247, 0.4);
 }
 
-.btn-next:active {
+.btn-next:active,
+.btn-add:active {
   transform: translateY(0);
   box-shadow: 0 2px 8px rgba(74, 108, 247, 0.2);
 }
@@ -81,6 +104,17 @@ main {
 
 .btn-next:hover .btn-arrow {
   transform: translateX(4px);
+}
+
+.btn-icon {
+  display: inline-block;
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.btn-add:hover .btn-icon {
+  transform: rotate(90deg);
 }
 
 @media (max-width: 768px) {

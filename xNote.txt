@@ -16,4 +16,7 @@ Un signale est une valeur reactive c'est une variable speciale qui notifie autom
     - computed() pour creer une valeur derivee qui depend d'un ou plusieurs siqnaux
     - effect() pour executer du code automatiquement lorsque les signaux utilises changent
 
-zonless, zon
+Un service est une classe qui va mettre a disposition des données et/ou methodes
+ qui peuvent etre reutilisees par plusieur composants de notre application
+
+ 
